@@ -1,6 +1,7 @@
 # image_model.py
 from PIL import Image
 from PIL import ImageEnhance
+from PIL import Image, ImageOps, ImageEnhance, ImageFilter
 
 def cargar_imagen(ruta):
     """Abre una imagen desde la ruta y la devuelve. Si falla, devuelve None."""
@@ -50,3 +51,25 @@ def ajustar_brillo(imagen, factor):
 def ajustar_contraste(imagen, factor):
     """factor: 1.0 = original, <1.0 reduce contraste, >1.0 lo aumenta."""
     return ImageEnhance.Contrast(imagen).enhance(factor)
+
+def aplicar_desenfoque(imagen, radio=2.5):
+    """Desenfoque gaussiano (kernel de convolución)."""
+    return imagen.filter(ImageFilter.GaussianBlur(radius=radio))
+
+def aplicar_nitidez(imagen):
+    return imagen.filter(ImageFilter.SHARPEN)
+
+def aplicar_relieve(imagen):
+    return imagen.filter(ImageFilter.EMBOSS)
+
+def aplicar_contorno(imagen):
+    return imagen.filter(ImageFilter.CONTOUR)
+
+def invertir_colores(imagen):
+    # Invertir requiere modo RGB o L; convertimos por seguridad
+    return ImageOps.invert(imagen.convert("RGB"))
+
+def aplicar_sepia(imagen):
+    """Sepia sencillo: escala de grises + colorización."""
+    gris = imagen.convert("L")
+    return ImageOps.colorize(gris, black="#704214", white="#F0E6D2").convert(imagen.mode)

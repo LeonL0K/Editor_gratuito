@@ -3,6 +3,7 @@ import tkinter as tk
 from tkinter import filedialog, messagebox
 from PIL import ImageTk
 import image_model
+from tkinter import filedialog, messagebox, ttk
 
 MAX_HISTORIAL = 10
 
@@ -81,6 +82,31 @@ class EditorApp:
 
         self.canvas = tk.Canvas(self.root, bg="#333333")
         self.canvas.pack(fill=tk.BOTH, expand=True)
+        
+                # Fila 3: filtros con Combobox
+        frame_filtros = tk.Frame(self.root, padx=10, pady=6)
+        frame_filtros.pack(side=tk.TOP, fill=tk.X)
+
+        tk.Label(frame_filtros, text="Filtro:").pack(side=tk.LEFT)
+
+        self.var_filtro = tk.StringVar(value="Desenfoque")
+        self.combo_filtros = ttk.Combobox(
+            frame_filtros,
+            textvariable=self.var_filtro,
+            state="readonly",
+            width=18,
+            values=[
+                "Desenfoque",
+                "Nitidez",
+                "Relieve",
+                "Contorno",
+                "Invertir colores",
+                "Sepia",
+            ]
+        )
+        self.combo_filtros.pack(side=tk.LEFT, padx=6)
+
+        tk.Button(frame_filtros, text="Aplicar filtro", command=self.aplicar_filtro).pack(side=tk.LEFT, padx=4)
 
     def _configurar_atajos(self):
         self.root.bind("<Control-z>", lambda e: self.deshacer())
@@ -245,6 +271,25 @@ class EditorApp:
             return False
         return True
 
+    def aplicar_filtro(self):
+        if not self._comprobar_imagen():
+            return
+
+        nombre = self.var_filtro.get()
+
+        mapa = {
+            "Desenfoque": image_model.aplicar_desenfoque,
+            "Nitidez": image_model.aplicar_nitidez,
+            "Relieve": image_model.aplicar_relieve,
+            "Contorno": image_model.aplicar_contorno,
+            "Invertir colores": image_model.invertir_colores,
+            "Sepia": image_model.aplicar_sepia,
+        }
+
+        funcion = mapa.get(nombre)
+        if funcion:
+            # Reutiliza tu método existente: aplica, registra en historial y redibuja
+            self._aplicar_transformacion(funcion)
 
 if __name__ == "__main__":
     root = tk.Tk()
