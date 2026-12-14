@@ -24,3 +24,20 @@ def rotar_imagen(imagen, angulo):
     """Rota la imagen y devuelve una nueva."""
     # expand=True ajusta el lienzo para que la imagen no se corte al rotar
     return imagen.rotate(angulo, expand=True)
+
+from PIL import ImageOps  # Puedes ponerlo arriba con el otro import
+
+def voltear_horizontal(imagen):
+    return ImageOps.mirror(imagen)
+
+def voltear_vertical(imagen):
+    return ImageOps.flip(imagen)
+
+def aplicar_escala_grises(imagen):
+    return imagen.convert("L")
+
+def preparar_para_mostrar(imagen, ancho_max, alto_max):
+    """Devuelve una COPIA reducida para mostrar en pantalla, sin tocar la original."""
+    copia = imagen.copy()
+    copia.thumbnail((ancho_max, alto_max), Image.Resampling.LANCZOS)
+    return copia
