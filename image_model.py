@@ -1,5 +1,6 @@
 # image_model.py
 from PIL import Image
+from PIL import ImageEnhance
 
 def cargar_imagen(ruta):
     """Abre una imagen desde la ruta y la devuelve. Si falla, devuelve None."""
@@ -41,3 +42,11 @@ def preparar_para_mostrar(imagen, ancho_max, alto_max):
     copia = imagen.copy()
     copia.thumbnail((ancho_max, alto_max), Image.Resampling.LANCZOS)
     return copia
+
+def ajustar_brillo(imagen, factor):
+    """factor: 1.0 = original, <1.0 oscurece, >1.0 aclara."""
+    return ImageEnhance.Brightness(imagen).enhance(factor)
+
+def ajustar_contraste(imagen, factor):
+    """factor: 1.0 = original, <1.0 reduce contraste, >1.0 lo aumenta."""
+    return ImageEnhance.Contrast(imagen).enhance(factor)
